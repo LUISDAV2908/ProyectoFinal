@@ -1,3 +1,4 @@
+package main.java;
 import java.awt.*;
 import java.awt.event.*;
 import javax.imageio.ImageIO;
@@ -27,13 +28,12 @@ public class GrafoVista extends JFrame{
         pack();
 
         try {
-            URL urlLocal = ClassLoader.getSystemResource("images.png");
-            if (urlLocal != null) {
-                Image imagenLocal = ImageIO.read(urlLocal);
-                setIconImage(imagenLocal);
-            } else {
-                System.out.println("No se encontró el archivo de icono en la ruta especificada.");
-            }
+            ImageIcon icono = new ImageIcon(getClass().getResource("/fondo.png"));
+            JLabel label = new JLabel(icono);
+            add(label);
+            setSize(400, 300); // Tamaño de la ventana
+        } catch (NullPointerException e) {
+            System.out.println("No se encontró fondo.png");
         } catch (Exception e) {
             System.out.println("Error al cargar el icono: " + e.getMessage());
         }
