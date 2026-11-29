@@ -1,0 +1,111 @@
+import java.util.*;
+import java.awt.*;
+import java.awt.geom.*;
+
+public class Vertice {
+    private String nombre;
+    private LinkedList<NodoAdyac> adyacentes;
+    private boolean visitado;
+    private Point2D origen;
+    private Ellipse2D circulo;
+    private Color color;
+    private final static int diametro = 50;
+
+    public Vertice(){
+        this(new Point2D.Double(0,0));
+    }
+
+    public Vertice(Point2D p){
+        this(p, "");
+    }
+
+
+
+    public Vertice(Point2D p, String nombre){
+        double x = p.getX();
+        double y = p.getY();
+        origen = p;
+        this.color = new Color(41,128,185);
+        circulo = new Ellipse2D.Double(x-diametro/2, y-diametro/2, diametro, diametro);
+        this.nombre = nombre;
+        this.adyacentes = new LinkedList<>();
+        
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setColor(Color color) {
+        this.color = color;
+    }
+    public Color getColor() {
+        return color;
+    }
+    public String getNombre() {
+        return nombre;
+    }
+
+    public Ellipse2D getCirculo() {
+        return circulo;
+    }
+
+    public void setVisitado() { this.visitado=true;
+    }
+
+    public void resetVisitado(){this.visitado=false;}
+
+    public boolean getVisitado() {
+        return visitado;
+    }
+
+    public void setCirculo(Ellipse2D circulo) {
+        this.circulo = circulo;
+    }
+
+    public Point2D getOrigen(){
+        return origen;
+    }
+
+    public void setOrigen(Point2D origen){
+        this.origen = origen;
+    }
+    public int getRadio() {return diametro/2;}
+
+    public Point2D getPosicion(){return origen;}
+
+    public LinkedList<Vertice> getAdyacentes() {
+        LinkedList<Vertice> vecinos = new LinkedList<>();
+        for(NodoAdyac na : adyacentes){
+            vecinos.add(na.getAdyacente());
+        }
+        return vecinos;
+    }
+
+    public LinkedList<NodoAdyac> getNodosAdyacentes(){
+        return adyacentes;
+    }
+
+    public void dibujar(Graphics2D g2, boolean getDirigido){
+        for(NodoAdyac nodo: adyacentes){
+            nodo.Dibujar(g2, getDirigido);
+        }
+        g2.setColor(color);
+        g2.fill(circulo);
+        g2.setPaint(Color.BLACK);
+        g2.draw(circulo);
+        if(nombre != null && !nombre.isEmpty()){
+            g2.setFont(new Font("SansSerif",Font.BOLD,13));
+            g2.drawString(nombre,(int)origen.getX()-5,(int)origen.getY()+5);
+        }
+    }
+
+    public void agregarAdyacente(Vertice vd){
+        agregarAdyacente(vd, 1);
+    }
+
+    public void agregarAdyacente(Vertice vd, int peso){
+        NodoAdyac na = new NodoAdyac(this, vd, peso);
+        adyacentes.add(na);
+    }
+}

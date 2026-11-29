@@ -13,7 +13,7 @@ public class App {
 
  
     public static void main(String[] args) {
-       
+        /*
         TileFactoryInfo info = new OSMTileFactoryInfo("OpenStreetMap", "https://tile.openstreetmap.org");
         DefaultTileFactory tileFactory = new DefaultTileFactory(info);
         tileFactory.setUserAgent("SistemaDeliveryLiruCisa/1.0 (sr202532135@alm.buap.mx)");
@@ -41,6 +41,15 @@ public class App {
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
         });
+
+        */
+        try{
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        }catch(Exception ignored){}
+        Grafo g = new Grafo();
+        GrafoVista frame = new GrafoVista(g);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
     }
 }
 
