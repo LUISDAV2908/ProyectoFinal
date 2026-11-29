@@ -18,7 +18,7 @@ public class GrafoVista extends JFrame{
 
 
     public GrafoVista(Grafo grafo){
-        super("Editor de Grafos");
+        super("Italian Delivery CU - System");
         setLocation(100,100);
         setLayout(new BorderLayout(2,2));
         this.grafo= grafo;
