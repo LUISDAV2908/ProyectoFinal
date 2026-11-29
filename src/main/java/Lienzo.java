@@ -22,15 +22,28 @@ public class Lienzo extends JPanel{
         grafo = g1;
         this.vista = vista;
         try {
-            URL urlLocal = GrafoVista.class.getResource("/images.png");
+            URL urlLocal = Lienzo.class.getResource("/main/resources/images.png");
             if (urlLocal != null) {
-                vista.setIconImage(ImageIO.read(urlLocal));
-            } else {
-                System.out.println("No se encontró images.png");
+                BufferedImage img = ImageIO.read(urlLocal);
+                if (img != null) {
+                    vista.setIconImage(img);
+                }
             }
-        } catch (Exception e) {
+        }catch (Exception e) {
             System.out.println("Error al cargar el icono: " + e.getMessage());
         }
+        
+        try {
+            URL urlfondo = Lienzo.class.getResource("/main/resources/fondo.png");
+            if (urlfondo != null) {
+                this.fondo = ImageIO.read(urlfondo);
+            } else {
+                System.out.println("No se encontró /main/resources/fondo.png");
+            }
+        } catch (Exception e) {
+            System.out.println("Error al cargar el fondo: " + e.getMessage());
+        }
+        
         vo = vd = null;
         setLayout(null);
         this.listaVertices = new JLabel();
@@ -116,7 +129,7 @@ public class Lienzo extends JPanel{
             }
         });
     }
-
+    @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D)g;
@@ -135,15 +148,15 @@ public class Lienzo extends JPanel{
         if(fondo == null || w <= 0 || h <= 0) return;
         if(fondoEscalado != null && w == escaladoW && h == escaladoH) return;   // ya está listo
 
-        double escala = Math.max(w / (double) fondo.getWidth(), h / (double) fondo.getHeight());
+        double escala = Math.min(w / (double) fondo.getWidth(), h / (double) fondo.getHeight());
         int iw = (int) Math.ceil(fondo.getWidth() * escala);
         int ih = (int) Math.ceil(fondo.getHeight() * escala);
 
-        BufferedImage esc = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        BufferedImage esc = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
         Graphics2D gi = esc.createGraphics();
         gi.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
         gi.drawImage(fondo, (w - iw) / 2, (h - ih) / 2, iw, ih, null);   // cubre todo y recorta lo que sobre
-        gi.setColor(new Color(255, 255, 255, 110));                      // velo blanco
+        gi.setColor(new Color(255, 255, 255, 80));                      // velo blanco
         gi.fillRect(0, 0, w, h);
         gi.dispose();
 

@@ -27,16 +27,6 @@ public class GrafoVista extends JFrame{
         initComponentes();
         pack();
 
-        try {
-            ImageIcon icono = new ImageIcon(getClass().getResource("/fondo.png"));
-            JLabel label = new JLabel(icono);
-            add(label);
-            setSize(400, 300); // Tamaño de la ventana
-        } catch (NullPointerException e) {
-            System.out.println("No se encontró fondo.png");
-        } catch (Exception e) {
-            System.out.println("Error al cargar el icono: " + e.getMessage());
-        }
     }
 
     private void  initComponentes(){
@@ -52,7 +42,6 @@ public class GrafoVista extends JFrame{
                     actualizarAdyacencia();
                     txtInfo.setText(" ");
             }});
-
             btInfo = new JButton("Lista vertices");
             btInfo.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
