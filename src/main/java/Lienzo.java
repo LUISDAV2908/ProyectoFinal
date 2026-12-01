@@ -8,6 +8,7 @@ import java.net.URL;
 import javax.imageio.ImageIO;
 
 
+
 public class Lienzo extends JPanel{
     private Ellipse2D actual;
     private Vertice vo, vd;
@@ -21,7 +22,7 @@ public class Lienzo extends JPanel{
     public Lienzo(Grafo g1, GrafoVista vista){
         grafo = g1;
         this.vista = vista;
-        try {
+        try {//Cargar el icono de la ventana
             URL urlLocal = Lienzo.class.getResource("/main/resources/images.png");
             if (urlLocal != null) {
                 BufferedImage img = ImageIO.read(urlLocal);
@@ -33,7 +34,7 @@ public class Lienzo extends JPanel{
             System.out.println("Error al cargar el icono: " + e.getMessage());
         }
         
-        try {
+        try {//Carga el fondo del lienzo imagen de CU BUAP
             URL urlfondo = Lienzo.class.getResource("/main/resources/fondo.png");
             if (urlfondo != null) {
                 this.fondo = ImageIO.read(urlfondo);
@@ -43,6 +44,7 @@ public class Lienzo extends JPanel{
         } catch (Exception e) {
             System.out.println("Error al cargar el fondo: " + e.getMessage());
         }
+       
         
         vo = vd = null;
         setLayout(null);
@@ -143,7 +145,7 @@ public class Lienzo extends JPanel{
         g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         grafo.dibujar(g2, listaVertices);
     }
-    private void prepararFondo(){
+    private void prepararFondo(){//Intenta escalar el fondo para que cubra todo el lienzo y le pone un velo blanco
         int w = getWidth(), h = getHeight();
         if(fondo == null || w <= 0 || h <= 0) return;
         if(fondoEscalado != null && w == escaladoW && h == escaladoH) return;   // ya está listo
@@ -156,7 +158,7 @@ public class Lienzo extends JPanel{
         Graphics2D gi = esc.createGraphics();
         gi.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
         gi.drawImage(fondo, (w - iw) / 2, (h - ih) / 2, iw, ih, null);   // cubre todo y recorta lo que sobre
-        gi.setColor(new Color(255, 255, 255, 80));                      // velo blanco
+        gi.setColor(new Color(255, 255, 255, 110));                      // velo blanco
         gi.fillRect(0, 0, w, h);
         gi.dispose();
 

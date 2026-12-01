@@ -1,0 +1,39 @@
+{
+  "dirigido": false,
+  "vertices": [
+    { "nombre": "Computacion", "lat": 19.0051844, "lon": -98.2044187 },
+    { "nombre": "Ing. Quimica", "lat": 19.0039922, "lon": -98.2033802 },
+    { "nombre": "Electronica", "lat": 19.0029338, "lon": -98.2020254 },
+    { "nombre": "Fisico Matematicas", "lat": 19.0026114, "lon": -98.2012937 },
+    { "nombre": "Administracion", "lat": 19.0023216, "lon": -98.2008146 },
+    { "nombre": "Derecho", "lat": 19.0025037, "lon": -98.1991006 },
+    { "nombre": "Economia", "lat": 19.0016213, "lon": -98.1975480 },
+    { "nombre": "Ciencias Politicas", "lat": 19.0017659, "lon": -98.1992545 },
+    { "nombre": "Cultura Fisica", "lat": 19.0009641, "lon": -98.1950073 },
+    { "nombre": "Ciencias Quimicas", "lat": 19.0019560, "lon": -98.2010420 },
+    { "nombre": "Biologicas", "lat": 19.0011049, "lon": -98.2010589 },
+    { "nombre": "Arquitectura", "lat": 19.0016975, "lon": -98.2044402 },
+    { "nombre": "Ingenieria", "lat": 19.0017103, "lon": -98.2028973 },
+    { "nombre": "Contaduria", "lat": 18.9997797, "lon": -98.2045713 }
+  ],
+  "aristas": [
+    { "origen": "Computacion", "destino": "Ing. Quimica", "peso": 172 },
+    { "origen": "Ing. Quimica", "destino": "Electronica", "peso": 185 },
+    { "origen": "Electronica", "destino": "Fisico Matematicas", "peso": 85 },
+    { "origen": "Fisico Matematicas", "destino": "Administracion", "peso": 60 },
+    { "origen": "Administracion", "destino": "Derecho", "peso": 181 },
+    { "origen": "Derecho", "destino": "Economia", "peso": 190 },
+    { "origen": "Derecho", "destino": "Ciencias Politicas", "peso": 84 },
+    { "origen": "Economia", "destino": "Ciencias Politicas", "peso": 180 },
+    { "origen": "Economia", "destino": "Cultura Fisica", "peso": 277 },
+    { "origen": "Administracion", "destino": "Ciencias Quimicas", "peso": 47 },
+    { "origen": "Fisico Matematicas", "destino": "Ciencias Quimicas", "peso": 78 },
+    { "origen": "Ciencias Quimicas", "destino": "Biologicas", "peso": 95 },
+    { "origen": "Ciencias Quimicas", "destino": "Ingenieria", "peso": 197 },
+    { "origen": "Electronica", "destino": "Ingenieria", "peso": 164 },
+    { "origen": "Ingenieria", "destino": "Arquitectura", "peso": 162 },
+    { "origen": "Arquitectura", "destino": "Contaduria", "peso": 214 },
+    { "origen": "Biologicas", "destino": "Ciencias Politicas", "peso": 203 },
+    { "origen": "Biologicas", "destino": "Ingenieria", "peso": 205 }
+  ]
+}

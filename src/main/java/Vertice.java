@@ -10,7 +10,7 @@ public class Vertice {
     private Point2D origen;
     private Ellipse2D circulo;
     private Color color;
-    private final static int diametro = 50;
+    private final static int diametro = 5;
 
     public Vertice(){
         this(new Point2D.Double(0,0));
