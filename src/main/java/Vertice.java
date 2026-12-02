@@ -87,18 +87,23 @@ public class Vertice {
         return adyacentes;
     }
 
-    public void dibujar(Graphics2D g2, boolean getDirigido){
-        for(NodoAdyac nodo: adyacentes){
-            nodo.Dibujar(g2, getDirigido);
+    public void dibujar(Graphics2D g2, boolean getDirigido, boolean mostrarCaminos, boolean mostrarNodos){
+        if(mostrarCaminos){
+            for(NodoAdyac na : adyacentes){
+                na.Dibujar(g2, getDirigido);
+            }
         }
-        g2.setColor(color);
-        g2.fill(circulo);
-        g2.setPaint(Color.BLACK);
-        g2.draw(circulo);
-        if(nombre != null && !nombre.isEmpty()){
-            g2.setFont(new Font("SansSerif",Font.BOLD,13));
-            g2.drawString(nombre,(int)origen.getX()-5,(int)origen.getY()+5);
+        if(mostrarNodos){
+            g2.setColor(color);
+            g2.fill(circulo);
+            g2.setPaint(Color.BLACK);
+            g2.draw(circulo);
+            if(nombre != null && !nombre.isEmpty()){
+                g2.setFont(new Font("SansSerif",Font.BOLD,13));
+                g2.drawString(nombre,(int)origen.getX()-5,(int)origen.getY()+5);
+            }
         }
+
     }
 
     public void agregarAdyacente(Vertice vd){

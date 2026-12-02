@@ -33,7 +33,7 @@ public class Lienzo extends JPanel{
         }catch (Exception e) {
             System.out.println("Error al cargar el icono: " + e.getMessage());
         }
-        
+
         try {//Carga el fondo del lienzo imagen de CU BUAP
             URL urlfondo = Lienzo.class.getResource("/main/resources/fondo.png");
             if (urlfondo != null) {
@@ -44,8 +44,8 @@ public class Lienzo extends JPanel{
         } catch (Exception e) {
             System.out.println("Error al cargar el fondo: " + e.getMessage());
         }
-       
-        
+
+
         vo = vd = null;
         setLayout(null);
         this.listaVertices = new JLabel();
@@ -70,56 +70,8 @@ public class Lienzo extends JPanel{
                 repaint();   // repinta todo el lienzo con el tamaño nuevo
             }
         });
-        addMouseListener(new MouseAdapter(){
-            public void mouseClicked(MouseEvent evento){
-                if(vista.hilo != null && vista.hilo.isAlive()){
-                    return;
-                }
-                Point2D x = evento.getPoint();
-                if(grafo.getVertice(x) == null){
-                    String nombre = JOptionPane.showInputDialog(null, "Ingrese el nombre del vertice: ", "Nuevo Vertice", JOptionPane.QUESTION_MESSAGE);
-                    if(nombre != null && !nombre.trim().isEmpty()){
-                        grafo.agregarVertice(x, nombre.trim());
-                    }else{
-                        grafo.agregarVertice(x);
-                    }
-                    
-                }
-                actualizarLista();
-                repaint();
 
-            }
 
-            public void mousePressed(MouseEvent evento){
-                Point2D x = evento.getPoint();
-                vo = grafo.getVertice(x);
-            }
-
-            public void mouseReleased(MouseEvent evento){
-                if(vista.hilo != null && vista.hilo.isAlive()){
-                    return;
-                }
-                Point2D x = evento.getPoint();
-                vd = grafo.getVertice(x);
-                if(vd!=null && vo!=null && !vo.equals(vd)){
-                    String InPeso = JOptionPane.showInputDialog(null,"Costo de la arista (" + vo.getNombre() + " => " + vd.getNombre() + "):", "1");
-                    int peso = 1;
-                    if(InPeso != null && !InPeso.trim().isEmpty()){
-                        try{
-                            peso = Integer.parseInt(InPeso.trim());
-
-                        }catch(NumberFormatException e){
-                            peso = 1;
-                        }
-                    }
-                    grafo.agregarAdyacente(vo,vd,peso);
-                    grafo.ImprimirListAdyac();
-                    vista.actualizarAdyacencia();
-                }
-                repaint();
-            }
-        });
-        
         addMouseMotionListener(new MouseMotionAdapter(){
 
             public void mouseMoved(MouseEvent evento){
@@ -143,7 +95,12 @@ public class Lienzo extends JPanel{
 
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        grafo.dibujar(g2, listaVertices);
+        grafo.dibujar(
+                g2,
+                listaVertices,
+                mostrarCaminos,
+                mostrarNodos
+        );
     }
     private void prepararFondo(){//Intenta escalar el fondo para que cubra todo el lienzo y le pone un velo blanco
         int w = getWidth(), h = getHeight();
@@ -193,4 +150,18 @@ public class Lienzo extends JPanel{
                 .replace("\n", "<br>");                                            // JLabel necesita HTML para varias líneas
         listaVertices.setText("<html>" + texto + "</html>");
     }
+
+    private boolean mostrarCaminos = true;
+    private boolean mostrarNodos = true;
+
+    public void setMostrarCaminos(boolean mostrar) {
+        mostrarCaminos = mostrar;
+        repaint();
+    }
+
+    public void setMostrarNodos(boolean mostrar) {
+        mostrarNodos = mostrar;
+        repaint();
+    }
+
 }
