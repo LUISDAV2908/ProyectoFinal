@@ -2,6 +2,7 @@
 package main.java;
 
 import java.awt.*;
+import java.net.URL;
 import java.util.ArrayList;
 import javax.swing.*;
 
@@ -62,9 +63,21 @@ public class GrafoVista extends JFrame {
 
         titulo.setForeground(Color.WHITE);
 
-        encabezado.add(titulo, BorderLayout.WEST);
+        // Cargar imagen PNG
+//        URL logo = Lienzo.class.getResource("/main/resources/fondo.png");
+        ImageIcon icono = new ImageIcon("/main/java/resources/images.png");
+        JLabel etiquetaImagen = new JLabel(icono);
 
-        // =====================================
+        // Panel para texto e imagen
+        JPanel panelTitulo = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelTitulo.setBackground(VERDE_OSCURO);
+        panelTitulo.add(titulo);
+        panelTitulo.add(etiquetaImagen);
+
+        encabezado.add(panelTitulo, BorderLayout.WEST);
+
+
+    // =====================================
         // BOTONES PRINCIPALES
         // =====================================
 
