@@ -64,15 +64,22 @@ public class GrafoVista extends JFrame {
         titulo.setForeground(Color.WHITE);
 
         // Cargar imagen PNG
-//        URL logo = Lienzo.class.getResource("/main/resources/fondo.png");
-        ImageIcon icono = new ImageIcon("/main/java/resources/images.png");
-        JLabel etiquetaImagen = new JLabel(icono);
+        URL urlLogo = GrafoVista.class.getResource("/images.png");
+        JLabel etiquetaImagen = new JLabel();
+        if (urlLogo != null) {
+            Image img = new ImageIcon(urlLogo).getImage()
+                    .getScaledInstance(-1, 72, Image.SCALE_SMOOTH);
+            etiquetaImagen.setIcon(new ImageIcon(img));
+        } else {
+            System.out.println("No se encontró /images.png en el classpath");
+        }
 
         // Panel para texto e imagen
         JPanel panelTitulo = new JPanel(new FlowLayout(FlowLayout.LEFT));
         panelTitulo.setBackground(VERDE_OSCURO);
-        panelTitulo.add(titulo);
         panelTitulo.add(etiquetaImagen);
+        panelTitulo.add(titulo);
+
 
         encabezado.add(panelTitulo, BorderLayout.WEST);
 
