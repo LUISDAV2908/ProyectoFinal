@@ -2,6 +2,7 @@
 package main.java;
 
 import java.awt.*;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import javax.swing.*;
@@ -12,6 +13,7 @@ public class GrafoVista extends JFrame {
     private Grafo grafo;
     private JButton btPedidoCurso;
     private boolean envioEnCurso = false;
+    private ArrayList<String> nodosAVisitar = new ArrayList<>();
     private final Color VERDE_OSCURO = new Color(0, 83, 48);
     private final Color VERDE = new Color(0, 120, 55);
     private final Color FONDO = new Color(248, 249, 247);
@@ -37,8 +39,20 @@ public class GrafoVista extends JFrame {
         setLocationRelativeTo(null);
     }
 
-    private void initComponentes() {
+    private void cargarNodos(){
+        try {
+            // Reemplazar la ruta por la ubicación real de tu archivo .json
+            GrafoJSONManager.cargar(grafo, "src/main/resources/mapa_cu.json");
 
+            // Para especificar ("auto", "bici" o "pie"):
+            // GrafoJSONManager.cargar(g, "src/main/resources/mapa_cu.json", "auto");
+        } catch (IOException e) {
+            System.out.println("Error al cargar el archivo JSON: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private void initComponentes() {
         getContentPane().removeAll();
         getContentPane().setBackground(FONDO);
 
@@ -385,60 +399,134 @@ public class GrafoVista extends JFrame {
     // =====================================
 
     private void mostrarGenerarEnvio() {
-        envioEnCurso=true;
-        btPedidoCurso.setEnabled(true);
+
         JDialog dialogo = new JDialog(
                 this,
                 "Generar envío",
                 true
         );
 
-        dialogo.setSize(420, 230);
+        dialogo.setSize(420, 560);
         dialogo.setLocationRelativeTo(this);
 
-        JPanel panel = new JPanel();
+        cargarNodos();
 
-        panel.setLayout(
-                new BoxLayout(panel, BoxLayout.Y_AXIS)
-        );
-
+        JPanel panel = new JPanel(new BorderLayout(0, 10));
         panel.setBackground(Color.WHITE);
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        panel.setBorder(
-                BorderFactory.createEmptyBorder(20, 20, 20, 20)
-        );
+        // ---------- Cabecera ----------
+        JPanel cabecera = new JPanel();
+        cabecera.setLayout(new BoxLayout(cabecera, BoxLayout.Y_AXIS));
+        cabecera.setBackground(Color.WHITE);
 
-        JLabel titulo = new JLabel(
-                "Configuración de nuevo envío"
-        );
+        JLabel titulo = new JLabel("Configuración de nuevo envío");
+        titulo.setFont(new Font("Arial", Font.BOLD, 18));
+        titulo.setForeground(VERDE_OSCURO);
+        titulo.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        titulo.setFont(
-                new Font("Arial", Font.BOLD, 18)
-        );
+        JLabel subtitulo = new JLabel("Selecciona los lugares a visitar:");
+        subtitulo.setFont(new Font("Arial", Font.PLAIN, 14));
+        subtitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        panel.add(titulo);
-        panel.add(Box.createVerticalStrut(20));
+        cabecera.add(titulo);
+        cabecera.add(Box.createVerticalStrut(8));
+        cabecera.add(subtitulo);
 
-        panel.add(new JLabel(
-                "Aquí se configurarán los lugares a visitar."
-        ));
+        // ---------- Checklist: un JCheckBox por cada nodo del grafo ----------
+        JPanel lista = new JPanel();
+        lista.setLayout(new BoxLayout(lista, BoxLayout.Y_AXIS));
+        lista.setBackground(Color.WHITE);
+        lista.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
 
-        panel.add(Box.createVerticalStrut(10));
+        ArrayList<JCheckBox> checks = new ArrayList<>();
 
-        panel.add(new JLabel(
-                "También se seleccionará el transporte."
-        ));
+        if (grafo.getVertices().isEmpty()) {
+            lista.add(new JLabel("No hay nodos cargados."));
+        }
 
-        panel.add(Box.createVerticalStrut(20));
+        for (Vertice v : grafo.getVertices()) {       // "append" de cada nodo a la lista
+            JCheckBox chk = new JCheckBox(v.getNombre());
+            estilizarCheck(chk);
+            chk.setSelected( nodosAVisitar.contains(v.getNombre())); // recuerda la selección previa
+            checks.add(chk);
+            lista.add(chk);
+        }
 
-        JButton cerrar = new JButton("Cerrar");
+        JScrollPane scroll = new JScrollPane(lista);
+        scroll.setBorder(BorderFactory.createLineBorder(BORDE, 2));
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
 
-        cerrar.addActionListener(e -> dialogo.dispose());
+        // ---------- Botones ----------
+        JButton todos = new JButton("Seleccionar todos");
+        todos.addActionListener(e -> checks.forEach(c -> c.setSelected(true)));
 
-        panel.add(cerrar);
+        JButton ninguno = new JButton("Limpiar");
+        ninguno.addActionListener(e -> checks.forEach(c -> c.setSelected(false)));
+
+        JButton generar = new JButton("Generar");
+        generar.addActionListener(e -> {
+            ArrayList<String> seleccionados = new ArrayList<>();
+            for (JCheckBox c : checks) {
+                if (c.isSelected()) {
+                    seleccionados.add(c.getText());
+                }
+            }
+
+            if (seleccionados.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        dialogo,
+                        "Selecciona al menos un lugar a visitar.",
+                        "Sin lugares",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
+
+            ArrayList<Vertice> nodosEliminar = new ArrayList<>();
+            for(Vertice v : grafo.getVertices()) {
+                if(!seleccionados.contains(v.getNombre())){
+                    nodosEliminar.add(v);
+                }
+            }
+            for (Vertice v : nodosEliminar) {
+                grafo.eliminarVertice(v.getNombre());
+            }
+
+            nodosAVisitar = seleccionados;
+            envioEnCurso = true;
+            btPedidoCurso.setEnabled(true);
+            dialogo.dispose();
+        });
+
+        JButton cancelar = new JButton("Cancelar");
+        cancelar.addActionListener(e -> dialogo.dispose());
+
+        JPanel filaSeleccion = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        filaSeleccion.setBackground(Color.WHITE);
+        filaSeleccion.add(todos);
+        filaSeleccion.add(ninguno);
+
+        JPanel filaAcciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        filaAcciones.setBackground(Color.WHITE);
+        filaAcciones.add(cancelar);
+        filaAcciones.add(generar);
+
+        JPanel inferior = new JPanel(new GridLayout(2, 1, 0, 8));
+        inferior.setBackground(Color.WHITE);
+        inferior.add(filaSeleccion);
+        inferior.add(filaAcciones);
+
+        panel.add(cabecera, BorderLayout.NORTH);
+        panel.add(scroll, BorderLayout.CENTER);
+        panel.add(inferior, BorderLayout.SOUTH);
 
         dialogo.add(panel);
         dialogo.setVisible(true);
+    }
+
+    public ArrayList<String> getNodosAVisitar() {
+        return nodosAVisitar;
     }
 
     // =====================================

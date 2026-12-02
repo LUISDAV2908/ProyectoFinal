@@ -85,7 +85,23 @@ public class Grafo {
         vertices.add(vertice);
         vertice.setNombre(nombre);
     }
+    public void eliminarVertice(String v){
+        Vertice Ex = buscarNombre(v);
+        if(Ex == null) return;
+        for(Vertice t : vertices){
+            LinkedList<NodoAdyac> listaNodos = t.getNodosAdyacentes();
+            LinkedList<NodoAdyac> PEliminar = new LinkedList<>();
 
+            for(NodoAdyac na : listaNodos){
+                if(na.getAdyacente() != null && na.getAdyacente().equals(Ex)){
+                    PEliminar.add(na);
+                }
+            }
+            listaNodos.removeAll(PEliminar);
+
+        }
+        vertices.remove(Ex);
+    }
     public Vertice buscarNombre(String nombre){
         for(Vertice v : vertices){
             if(v.getNombre().equals(nombre)){
