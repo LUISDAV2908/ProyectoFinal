@@ -141,7 +141,7 @@ public class Grafo {
         }
     }
 
-    public void dibujar(Graphics2D g2, JLabel l, boolean mostrarCaminos, boolean mostrarNodos) {
+    public void dibujar(Graphics2D g2, boolean mostrarCaminos, boolean mostrarNodos) {
         for (Vertice v : vertices) {
             v.dibujar(g2, this.dirigido, mostrarCaminos, mostrarNodos);
         }

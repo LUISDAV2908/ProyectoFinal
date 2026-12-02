@@ -8,16 +8,6 @@ import java.io.*;
 public class GrafoJSONManager {
     private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    // Convierte coordenadas reales de CU (Google Maps) a píxeles del Lienzo (600x500)
-    private static Point2D geoAPixel(double lat, double lon) {
-        double latNorte = 19.0072, latSur = 18.9975;
-        double lonOeste = -98.2095, lonEste = -98.1915;
-
-        double x = ((lon - lonOeste) / (lonEste - lonOeste)) * 600.0;
-        double y = ((latNorte - lat) / (latNorte - latSur)) * 500.0;
-        return new Point2D.Double(x, y);
-    }
-
     // Carga por defecto en modo "bici" 
     public static void cargar(Grafo grafo, String rutaArchivo) throws IOException {
         cargar(grafo, rutaArchivo, "bici");
@@ -33,13 +23,9 @@ public class GrafoJSONManager {
             grafo.setDirigido(true); // Temporal para evitar duplicar aristas al insertar
 
             for (GrafoDTO.VerticeDTO vDto : dto.vertices) {
-                Point2D pos;
-                if (vDto.lat != null && vDto.lon != null) {
-                    pos = geoAPixel(vDto.lat, vDto.lon);
-                } else {
-                    pos = new Point2D.Double(vDto.x != null ? vDto.x : 50, vDto.y != null ? vDto.y : 50);
-                }
-                grafo.agregarVertice(pos, vDto.nombre);
+                double x = (vDto.x != null) ? vDto.x : 50.0;
+                double y = (vDto.y != null) ? vDto.y : 50.0;
+                grafo.agregarVertice(new Point2D.Double(x, y), vDto.nombre);
             }
 
             for (GrafoDTO.AristaDTO aDto : dto.aristas) {
