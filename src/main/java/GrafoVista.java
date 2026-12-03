@@ -442,6 +442,7 @@ public class GrafoVista extends JFrame {
         }
 
         for (Vertice v : grafo.getVertices()) {       // "append" de cada nodo a la lista
+            if(v.getEsCalle() == true || v.getNombre().equals("Italian Coffee")){continue;}//Ignora los nodos calle y el italian coffee    
             JCheckBox chk = new JCheckBox(v.getNombre());
             estilizarCheck(chk);
             chk.setSelected( nodosAVisitar.contains(v.getNombre())); // recuerda la selección previa
@@ -478,20 +479,20 @@ public class GrafoVista extends JFrame {
                 );
                 return;
             }
-
-            ArrayList<Vertice> nodosEliminar = new ArrayList<>();
-            for(Vertice v : grafo.getVertices()) {
-                if(!seleccionados.contains(v.getNombre())){
-                    nodosEliminar.add(v);
-                }
-            }
-            for (Vertice v : nodosEliminar) {
-                grafo.eliminarVertice(v.getNombre());
-            }
-
             nodosAVisitar = seleccionados;
             envioEnCurso = true;
             btPedidoCurso.setEnabled(true);
+            // Colorear origen ("Italian Coffee") en verde y destinos seleccionados en rojo, el resto gris
+            for (Vertice v : grafo.getVertices()) {
+                if (v.getNombre().equals("Italian Coffee")) {
+                    v.setColor(new Color(0, 190, 35));
+                } else if (seleccionados.contains(v.getNombre())) {
+                    v.setColor(Color.RED);
+                } else {
+                    v.setColor(Color.gray);
+                }
+            }
+            lienzo.repaint();
             dialogo.dispose();
         });
 

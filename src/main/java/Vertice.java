@@ -102,18 +102,19 @@ public class Vertice {
                 na.Dibujar(g2, getDirigido);
             }
         }
-        if(mostrarNodos){
-            g2.setColor(color);
-            g2.fill(circulo);
-            g2.setPaint(Color.BLACK);
-            g2.draw(circulo);
-            if(nombre != null && !nombre.isEmpty()){
-                g2.setFont(new Font("SansSerif",Font.BOLD,13));
-                g2.drawString(nombre,(int)origen.getX()-5,(int)origen.getY()+5);
-            }
+        if(!mostrarNodos || esCalle){//Solo mostrara los nodos que no sean calles
+            return;
         }
-
+        g2.setColor(color);
+        g2.fill(circulo);
+        g2.setPaint(Color.BLACK);
+        g2.draw(circulo);
+        if(nombre != null && !nombre.isEmpty()){
+            g2.setFont(new Font("SansSerif",Font.BOLD,13));
+            g2.drawString(nombre,(int)origen.getX()-5,(int)origen.getY()+5);
+        }
     }
+    
 
     public void agregarAdyacente(Vertice vd){
         agregarAdyacente(vd, 1);
