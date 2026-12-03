@@ -113,7 +113,7 @@ public class Vertice {
                 na.Dibujar(g2, getDirigido);
             }
         }
-        if (!mostrarNodos || esCalle) {
+        if (!mostrarNodos ) {
             return;
         }
 

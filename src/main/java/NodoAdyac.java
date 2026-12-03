@@ -122,12 +122,6 @@ public class NodoAdyac {
             dibujarFlecha(g2, arista);
         }
         g2.setPaint(Color.BLACK);
-
-        double xMedio = (arista.getX1() + arista.getX2()) / 2.0;
-        double yMedio = (arista.getY1() + arista.getY2()) / 2.0;
-
-        /*g2.setPaint(Color.RED);
-        g2.drawString(String.valueOf(peso), (int)xMedio, (int)yMedio);*/
         g2.setPaint(antiguoPincel);
         g2.setStroke(antiguoTrazo);
     }
