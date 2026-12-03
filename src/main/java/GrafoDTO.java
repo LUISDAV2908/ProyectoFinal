@@ -15,6 +15,7 @@ public class GrafoDTO {
         public Double x;
         public Double y;
         public boolean esCalle;
+        public String icono;
 
         public VerticeDTO() {}
 

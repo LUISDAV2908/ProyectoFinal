@@ -21,7 +21,7 @@ public class GrafoJSONManager {
 
             grafo.getVertices().clear();
             grafo.setDirigido(true); // Temporal para evitar duplicar aristas al insertar
-
+            int numIcono = 1;
             for (GrafoDTO.VerticeDTO vDto : dto.vertices) {
                 double x = (vDto.x != null) ? vDto.x : 50.0;
                 double y = (vDto.y != null) ? vDto.y : 50.0;
@@ -30,17 +30,34 @@ public class GrafoJSONManager {
                 if(c!=null){
                     c.setEsCalle(vDto.esCalle);
                 }
+                if(!vDto.esCalle){
+                    String archivo;
+                    if (vDto.icono != null && !vDto.icono.isEmpty()) {
+                        archivo = vDto.icono;
+                    } else if (vDto.nombre.equalsIgnoreCase("Italian Coffee")) {
+                        archivo = "italian.png"; // o "/images.png" si usas el logo de la cafetería
+                    } else {
+                        archivo = numIcono + ".png";
+                        numIcono++; // Solo avanza del 1 al 14 para las facultades
+                    }
+                    try {
+                        java.net.URL urlIcono = GrafoJSONManager.class.getResource("/main/resources/icons/" + archivo);
+                        if (urlIcono != null) {
+                            c.setIcono(javax.imageio.ImageIO.read(urlIcono));
+                        }
+                    } catch (Exception ex) {
+                            System.out.println("No se pudo cargar icono para " + vDto.nombre + ": " + ex.getMessage());
+                    }
+                }
             }
 
             for (GrafoDTO.AristaDTO aDto : dto.aristas) {
                 Vertice vo = grafo.buscarNombre(aDto.origen);
                 Vertice vd = grafo.buscarNombre(aDto.destino);
                 if (vo != null && vd != null) {
-                    int costo = switch (modoTransporte.toLowerCase()) {
-                        case "auto" -> aDto.autoMin;
-                        case "pie"  -> aDto.pieMin;
-                        default     -> (aDto.biciMin > 0) ? aDto.biciMin : (aDto.peso != null ? aDto.peso : 1);
-                    };
+                    int costo = (aDto.peso != null && aDto.peso > 0)
+                            ? aDto.peso
+                            : (int) Math.round(vo.getPosicion().distance(vd.getPosicion()));
                     grafo.agregarAdyacente(vo, vd, costo);
                 }else{
                     System.out.println("Arista ignorada (nombre de vértice no encontrado): " + aDto.origen + " -> " + aDto.destino);

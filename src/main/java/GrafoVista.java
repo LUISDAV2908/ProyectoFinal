@@ -74,7 +74,7 @@ public class GrafoVista extends JFrame {
         titulo.setForeground(Color.WHITE);
 
         // Cargar imagen PNG
-        URL urlLogo = GrafoVista.class.getResource("/images.png");
+        URL urlLogo = GrafoVista.class.getResource("src/main/resources/icons/images.png");
         JLabel etiquetaImagen = new JLabel();
         if (urlLogo != null) {
             Image img = new ImageIcon(urlLogo).getImage()
