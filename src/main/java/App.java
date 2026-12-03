@@ -35,7 +35,7 @@ public class App {
 
         frame.actualizarAdyacencia();
     }
-    }
+}
 
 
 
