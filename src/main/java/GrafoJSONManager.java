@@ -26,6 +26,10 @@ public class GrafoJSONManager {
                 double x = (vDto.x != null) ? vDto.x : 50.0;
                 double y = (vDto.y != null) ? vDto.y : 50.0;
                 grafo.agregarVertice(new Point2D.Double(x, y), vDto.nombre);
+                Vertice c = grafo.buscarNombre(vDto.nombre);
+                if(c!=null){
+                    c.setEsCalle(vDto.esCalle);
+                }
             }
 
             for (GrafoDTO.AristaDTO aDto : dto.aristas) {
@@ -38,6 +42,8 @@ public class GrafoJSONManager {
                         default     -> (aDto.biciMin > 0) ? aDto.biciMin : (aDto.peso != null ? aDto.peso : 1);
                     };
                     grafo.agregarAdyacente(vo, vd, costo);
+                }else{
+                    System.out.println("Arista ignorada (nombre de vértice no encontrado): " + aDto.origen + " -> " + aDto.destino);
                 }
             }
 

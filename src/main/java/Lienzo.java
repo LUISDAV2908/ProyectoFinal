@@ -16,7 +16,7 @@ public class Lienzo extends JPanel {
     private GrafoVista vista;
     private BufferedImage fondo;
 
-    // Cámara: sincroniza la imagen original (1851x1395) con los nodos del JSON
+    // Cámara: sincroniza la imagen original con los nodos del JSON
     private double zoom = 1.0;
     private double camX = 0;
     private double camY = 0;

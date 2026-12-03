@@ -137,7 +137,7 @@ public class Grafo {
 
     public void reiniciarVisitados(){
         for(Vertice v : vertices){
-            v.resetVisitado();
+            v.setVisitado(false);
         }
     }
 
@@ -178,7 +178,7 @@ public class Grafo {
             if(u == -1) break;
 
             Vertice vu = vertices.get(u);
-            vu.setVisitado();
+            vu.setVisitado(true);
             if(u == iFin) break;
 
             for(NodoAdyac na : vu.getNodosAdyacentes()){

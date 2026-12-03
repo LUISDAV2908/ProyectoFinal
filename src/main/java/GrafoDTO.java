@@ -14,6 +14,7 @@ public class GrafoDTO {
         public Double lon;
         public Double x;
         public Double y;
+        public boolean esCalle;
 
         public VerticeDTO() {}
 
@@ -21,6 +22,7 @@ public class GrafoDTO {
             this.nombre = nombre;
             this.x = x;
             this.y = y;
+            this.esCalle = false;
         }
     }
 

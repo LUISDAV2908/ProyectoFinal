@@ -6,11 +6,12 @@ import java.awt.geom.*;
 public class Vertice {
     private String nombre;
     private LinkedList<NodoAdyac> adyacentes;
-    private boolean visitado;
+    private boolean esCalle;
     private Point2D origen;
     private Ellipse2D circulo;
     private Color color;
     private final static int diametro = 5;
+    private boolean visitado = false;
 
     public Vertice(){
         this(new Point2D.Double(0,0));
@@ -20,7 +21,16 @@ public class Vertice {
         this(p, "");
     }
 
+    public void setVisitado(boolean visitado) {
+        this.visitado = visitado;
+    }
 
+    public boolean isVisitado() {
+        return visitado;
+    }
+    public boolean getVisitado() {
+        return visitado;
+    }
 
     public Vertice(Point2D p, String nombre){
         double x = p.getX();
@@ -51,13 +61,12 @@ public class Vertice {
         return circulo;
     }
 
-    public void setVisitado() { this.visitado=true;
+    public void setEsCalle(boolean esCalle) {
+        this.esCalle = esCalle;
     }
 
-    public void resetVisitado(){this.visitado=false;}
-
-    public boolean getVisitado() {
-        return visitado;
+    public boolean getEsCalle() {
+        return esCalle;
     }
 
     public void setCirculo(Ellipse2D circulo) {
@@ -114,4 +123,6 @@ public class Vertice {
         NodoAdyac na = new NodoAdyac(this, vd, peso);
         adyacentes.add(na);
     }
+    
+    
 }
