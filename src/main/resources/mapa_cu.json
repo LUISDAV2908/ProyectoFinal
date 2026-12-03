@@ -137,6 +137,7 @@
     { "origen": "int/economia", "destino": "academia/univer" },
 
     { "origen": "est/ing", "destino": "puerta6" },
+    { "origen": "puerta6", "destino": "est/ing" },
     { "origen": "puerta6S", "destino": "central/esq1" },
     { "origen": "puerta6S", "destino": "giro" },
     { "origen": "torre", "destino": "giro" },

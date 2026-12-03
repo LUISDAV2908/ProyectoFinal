@@ -479,6 +479,11 @@ public class GrafoVista extends JFrame {
                 );
                 return;
             }
+            if (hilo != null && hilo.isAlive()) {
+                hilo.interrupt();
+            }
+
+            
             nodosAVisitar = seleccionados;
             envioEnCurso = true;
             btPedidoCurso.setEnabled(true);
@@ -486,8 +491,7 @@ public class GrafoVista extends JFrame {
             for (Vertice v : grafo.getVertices()) {
                 v.setColor(VERDE_OSCURO);
                 for (NodoAdyac na : v.getNodosAdyacentes()) {
-                    na.setColor(Color.BLACK);
-                    na.setEsPunteada(false);
+                    na.setColor(new Color(140, 140, 140, 90));
                 }
             }
             // 2. Calcular ruta multi-parada con Dijkstra desde "Italian Coffee"
@@ -672,6 +676,26 @@ public class GrafoVista extends JFrame {
         );
 
         hilo.start();
+    }
+    public void finalizarPedido() {
+        JOptionPane.showMessageDialog(
+                this,
+                "¡Todos los pedidos han sido entregados con éxito!",
+                "Pedidos completados",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+
+        for (Vertice v : grafo.getVertices()) {
+            v.setColor(VERDE_OSCURO);
+            for (NodoAdyac na : v.getNodosAdyacentes()) {
+                na.setColor(new Color(140, 140, 140, 90));
+            }
+        }
+        nodosAVisitar.clear();
+        envioEnCurso = false;
+        btPedidoCurso.setEnabled(false);
+
+        lienzo.repaint();
     }
 
     public void actualizarAdyacencia() {
