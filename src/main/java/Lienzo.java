@@ -186,18 +186,11 @@ public class Lienzo extends JPanel {
         if (grafo != null) {
             grafo.getVertices().clear();
         }
-        actualizarLista();
         repaint();
         System.out.println(" -> GUI has been cleaned");
     }
 
-    public void actualizarLista() {
-        if (listaVertices == null) return;
-        String texto = grafo.textoListaAdyacencia();
-        texto = texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-                     .replace("\n", "<br>");
-        listaVertices.setText("<html>" + texto + "</html>");
-    }
+   
 
     public void setMostrarCaminos(boolean mostrar) {
         mostrarCaminos = mostrar;

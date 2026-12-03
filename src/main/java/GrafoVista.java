@@ -40,12 +40,8 @@ public class GrafoVista extends JFrame {
     }
 
     private void cargarNodos(){
-        try {
-            // Reemplazar la ruta por la ubicación real de tu archivo .json
-            GrafoJSONManager.cargar(grafo, "src/main/resources/mapa_cu.json");
-
-            // Para especificar ("auto", "bici" o "pie"):
-            // GrafoJSONManager.cargar(g, "src/main/resources/mapa_cu.json", "auto");
+        try{
+                GrafoJSONManager.cargar(grafo, "src/main/resources/mapa_cu.json");
         } catch (IOException e) {
             System.out.println("Error al cargar el archivo JSON: " + e.getMessage());
             e.printStackTrace();
@@ -615,13 +611,8 @@ public class GrafoVista extends JFrame {
         hilo.start();
     }
 
-    // =====================================
-    // ACTUALIZAR ADYACENCIA
-    // =====================================
-
     public void actualizarAdyacencia() {
-
-        lienzo.actualizarLista();
+        lienzo.repaint();
     }
 
     // =====================================

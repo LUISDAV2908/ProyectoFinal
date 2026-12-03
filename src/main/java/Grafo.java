@@ -146,13 +146,6 @@ public class Grafo {
             v.dibujar(g2, this.dirigido, mostrarCaminos, mostrarNodos);
         }
     }
-    public String textoListaAdyacencia() {
-        StringBuilder sb = new StringBuilder();
-        for (Vertice v : vertices) {
-            sb.append(v.getNombre()).append(": ").append(verAdyacencia(v.getNombre())).append("\n");
-        }
-        return sb.toString();
-    }
     
     public ArrayList<NodoAdyac> Dijkstra(String vo, String vd){
         reiniciarVisitados();
