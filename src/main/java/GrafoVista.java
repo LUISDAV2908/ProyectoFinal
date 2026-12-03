@@ -492,14 +492,16 @@ public class GrafoVista extends JFrame {
             }
             // 2. Calcular ruta multi-parada con Dijkstra desde "Italian Coffee"
             ArrayList<String> pendientes = new ArrayList<>(seleccionados);
-            ArrayList<Vertice> rutaCompleta = new ArrayList<>();
+            ArrayList<Vertice> verticesDestinos = new ArrayList<>();
             String actual = "Italian Coffee";
             int distanciaTotal = 0;
+            
 
             Vertice vInicio = grafo.buscarNombre(actual);
+
             if (vInicio != null) {
                 vInicio.setColor(new Color(0, 190, 35)); // Origen en verde brillante
-                rutaCompleta.add(vInicio);
+                verticesDestinos.add(vInicio);
             }
 
             while (!pendientes.isEmpty()) {
@@ -527,16 +529,15 @@ public class GrafoVista extends JFrame {
 
                 // Resaltar las aristas del tramo encontrado (ida y vuelta si no es dirigido)
                 for (NodoAdyac na : mejorTramo) {
-                    na.setColor(Color.RED);
-                    na.setEsPunteada(true);
+                    na.setColor(Color.GREEN);
                     // Si es no dirigido, pintar también la arista inversa para que siempre se vea
                     for (NodoAdyac inversa : na.getAdyacente().getNodosAdyacentes()) {
                         if (inversa.getAdyacente() == na.getOrigen()) {
-                            inversa.setColor(Color.RED);
-                            inversa.setEsPunteada(true);
+                            inversa.setColor(Color.GREEN);
+                            
                         }
                     }
-                    rutaCompleta.add(na.getAdyacente());
+                    verticesDestinos.add(na.getAdyacente());
                 }
 
                 Vertice vDest = grafo.buscarNombre(mejorDestino);
@@ -548,9 +549,10 @@ public class GrafoVista extends JFrame {
                 actual = mejorDestino;
                 pendientes.remove(mejorDestino);
             }
+            colorear(verticesDestinos, new Color(0, 190, 35));
 
             System.out.println("Ruta generada (" + distanciaTotal + " px): " +
-                    rutaCompleta.stream().map(Vertice::getNombre).toList());
+                    verticesDestinos.stream().map(Vertice::getNombre).toList());
 
             lienzo.repaint();
             dialogo.dispose();

@@ -1,5 +1,5 @@
 {
-  "dirigido": false,
+  "dirigido": true,
   "vertices": [
     { "nombre": "Italian Coffee", "x": 672.7, "y": 522.6 },
     { "nombre": "Computacion", "x": 467.6, "y": 229.0 },
