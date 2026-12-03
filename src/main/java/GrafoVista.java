@@ -482,16 +482,76 @@ public class GrafoVista extends JFrame {
             nodosAVisitar = seleccionados;
             envioEnCurso = true;
             btPedidoCurso.setEnabled(true);
-            // Colorear origen ("Italian Coffee") en verde y destinos seleccionados en rojo, el resto gris
+
             for (Vertice v : grafo.getVertices()) {
-                if (v.getNombre().equals("Italian Coffee")) {
-                    v.setColor(new Color(0, 190, 35));
-                } else if (seleccionados.contains(v.getNombre())) {
-                    v.setColor(Color.RED);
-                } else {
-                    v.setColor(Color.gray);
+                v.setColor(VERDE_OSCURO);
+                for (NodoAdyac na : v.getNodosAdyacentes()) {
+                    na.setColor(Color.BLACK);
+                    na.setEsPunteada(false);
                 }
             }
+            // 2. Calcular ruta multi-parada con Dijkstra desde "Italian Coffee"
+            ArrayList<String> pendientes = new ArrayList<>(seleccionados);
+            ArrayList<Vertice> rutaCompleta = new ArrayList<>();
+            String actual = "Italian Coffee";
+            int distanciaTotal = 0;
+
+            Vertice vInicio = grafo.buscarNombre(actual);
+            if (vInicio != null) {
+                vInicio.setColor(new Color(0, 190, 35)); // Origen en verde brillante
+                rutaCompleta.add(vInicio);
+            }
+
+            while (!pendientes.isEmpty()) {
+                String mejorDestino = null;
+                int menorCosto = Integer.MAX_VALUE;
+                ArrayList<NodoAdyac> mejorTramo = null;
+
+                // Elegir la facultad pendiente más cercana usando Dijkstra
+                for (String candidato : pendientes) {
+                    ArrayList<NodoAdyac> tramo = grafo.Dijkstra(actual, candidato);
+                    int costo = grafo.getCostoCamino();
+                    if (tramo != null && !tramo.isEmpty() && costo >= 0 && costo < menorCosto) {
+                        menorCosto = costo;
+                        mejorDestino = candidato;
+                        mejorTramo = tramo;
+                    }
+                }
+
+                if (mejorDestino == null) {
+                    JOptionPane.showMessageDialog(dialogo,
+                            "No se encontró ruta vial hacia: " + pendientes,
+                            "Ruta incompleta", JOptionPane.WARNING_MESSAGE);
+                    break;
+                }
+
+                // Resaltar las aristas del tramo encontrado (ida y vuelta si no es dirigido)
+                for (NodoAdyac na : mejorTramo) {
+                    na.setColor(Color.RED);
+                    na.setEsPunteada(true);
+                    // Si es no dirigido, pintar también la arista inversa para que siempre se vea
+                    for (NodoAdyac inversa : na.getAdyacente().getNodosAdyacentes()) {
+                        if (inversa.getAdyacente() == na.getOrigen()) {
+                            inversa.setColor(Color.RED);
+                            inversa.setEsPunteada(true);
+                        }
+                    }
+                    rutaCompleta.add(na.getAdyacente());
+                }
+
+                Vertice vDest = grafo.buscarNombre(mejorDestino);
+                if (vDest != null) {
+                    vDest.setColor(Color.RED); // Destino en rojo
+                }
+
+                distanciaTotal += menorCosto;
+                actual = mejorDestino;
+                pendientes.remove(mejorDestino);
+            }
+
+            System.out.println("Ruta generada (" + distanciaTotal + " px): " +
+                    rutaCompleta.stream().map(Vertice::getNombre).toList());
+
             lienzo.repaint();
             dialogo.dispose();
         });
