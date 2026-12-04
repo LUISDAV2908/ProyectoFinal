@@ -558,8 +558,8 @@ public class GrafoVista extends JFrame {
             System.out.println("Ruta generada (" + distanciaTotal + " px): " +
                     verticesDestinos.stream().map(Vertice::getNombre).toList());
 
-            lienzo.repaint();
             dialogo.dispose();
+            lienzo.repaint();
         });
 
         JButton cancelar = new JButton("Cancelar");
@@ -650,11 +650,7 @@ public class GrafoVista extends JFrame {
     // COLOREAR RECORRIDOS
     // =====================================
 
-    public void colorear(
-            ArrayList<Vertice> recorrido,
-            Color colorNodo
-    ) {
-
+    public void colorear(ArrayList<Vertice> recorrido, Color colorNodo) {
         if (recorrido == null || recorrido.isEmpty()) {
             return;
         }
@@ -665,6 +661,9 @@ public class GrafoVista extends JFrame {
 
         for (Vertice v : grafo.getVertices()) {
             v.setColor(VERDE_OSCURO);
+            for (NodoAdyac na : v.getNodosAdyacentes()) {
+                na.setColor(new Color(140, 140, 140, 90));
+            }
         }
 
         lienzo.repaint();
@@ -672,7 +671,8 @@ public class GrafoVista extends JFrame {
         hilo = new ThreadColores(
                 lienzo,
                 recorrido,
-                colorNodo
+                colorNodo,
+                this::finalizarPedido
         );
 
         hilo.start();
