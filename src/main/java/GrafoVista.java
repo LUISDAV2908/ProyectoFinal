@@ -77,14 +77,18 @@ public class GrafoVista extends JFrame {
                 titulo.setForeground(Color.WHITE);
 
                 // Cargar imagen PNG
-                URL urlLogo = GrafoVista.class.getResource("src/main/resources/icons/images.png");
+               
+                URL urlLogo = GrafoVista.class.getResource("/main/resources/images.png");
+                
+                
+
                 JLabel etiquetaImagen = new JLabel();
                 if (urlLogo != null) {
                         Image img = new ImageIcon(urlLogo).getImage()
-                                        .getScaledInstance(-1, 72, Image.SCALE_SMOOTH);
+                        .getScaledInstance(-1, 72, Image.SCALE_SMOOTH);
                         etiquetaImagen.setIcon(new ImageIcon(img));
                 } else {
-                        System.out.println("No se encontró /images.png en el classpath");
+                        System.out.println("No se encontró images.png en el classpath");
                 }
 
                 // Panel para texto e imagen
