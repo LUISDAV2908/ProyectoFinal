@@ -171,8 +171,11 @@ public class GrafoVista extends JFrame {
 
                 JCheckBox chkMostrarNodos = new JCheckBox("Mostrar nodos", true);
 
+                JCheckBox chkMostrarNodosCalle = new JCheckBox("Mostrar nodos calle", true);
+
                 estilizarCheck(chkMostrarCaminos);
                 estilizarCheck(chkMostrarNodos);
+                estilizarCheck(chkMostrarNodosCalle);
 
                 chkMostrarCaminos.addActionListener(e -> {
 
@@ -186,6 +189,10 @@ public class GrafoVista extends JFrame {
                         lienzo.setMostrarNodos(
                                         chkMostrarNodos.isSelected());
 
+                });
+
+                chkMostrarNodosCalle.addActionListener(e -> {
+                        lienzo.setMostrarNodosCalle(chkMostrarNodosCalle.isSelected());
                 });
 
                 panelVisualizacion.add(chkMostrarCaminos);

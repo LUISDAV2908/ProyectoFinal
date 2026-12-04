@@ -107,7 +107,7 @@ public class Vertice {
         return adyacentes;
     }
 
-    public void dibujar(Graphics2D g2, boolean getDirigido, boolean mostrarCaminos, boolean mostrarNodos) {
+    public void dibujar(Graphics2D g2, boolean getDirigido, boolean mostrarCaminos, boolean mostrarNodos,boolean mostrarNodosCalle) {
         if (mostrarCaminos) {
             for (NodoAdyac na : adyacentes) {
                 na.Dibujar(g2, getDirigido);
@@ -115,6 +115,12 @@ public class Vertice {
         }
         if (!mostrarNodos) {
             return;
+        }
+
+        if(esCalle){
+            if(!mostrarNodosCalle){
+                return;
+            }
         }
 
         int cx = (int) origen.getX();

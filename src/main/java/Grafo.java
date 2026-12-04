@@ -141,10 +141,24 @@ public class Grafo {
         }
     }
 
-    public void dibujar(Graphics2D g2, boolean mostrarCaminos, boolean mostrarNodos) {
-        for (Vertice v : vertices) {
-            v.dibujar(g2, this.dirigido, mostrarCaminos, mostrarNodos);
+    public void dibujar(Graphics2D g2, boolean mostrarCaminos, boolean mostrarNodos){
+        dibujar(g2,mostrarCaminos,mostrarNodos,false);
+    }
+
+    public void dibujar(Graphics2D g2, boolean mostrarCaminos, boolean mostrarNodos, boolean mostrarNodosCalle) {
+        if(mostrarCaminos) {
+            for(Vertice v : vertices){
+                for(NodoAdyac na : v.getNodosAdyacentes()){
+                    na.Dibujar(g2, dirigido);
+                }
+            }
         }
+        if(mostrarNodos){
+            for(Vertice v: vertices){
+                v.dibujar(g2, dirigido, false, true,mostrarNodosCalle);
+            }
+        }
+        
     }
     
     public ArrayList<NodoAdyac> Dijkstra(String vo, String vd){

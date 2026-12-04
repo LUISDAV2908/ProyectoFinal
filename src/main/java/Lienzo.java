@@ -15,6 +15,7 @@ public class Lienzo extends JPanel {
     private JLabel listaVertices;
     private GrafoVista vista;
     private BufferedImage fondo;
+    private boolean mostrarNodosCalle = false;
 
     // Cámara: sincroniza la imagen original con los nodos del JSON
     private double zoom = 1.0;
@@ -177,7 +178,7 @@ public class Lienzo extends JPanel {
             g2.fillRect(0, 0, fondo.getWidth(), fondo.getHeight());
         }
 
-        grafo.dibujar(g2, mostrarCaminos, mostrarNodos);
+        grafo.dibujar(g2, mostrarCaminos, mostrarNodos,mostrarNodosCalle);
 
         g2.setTransform(original);
     }
@@ -199,6 +200,10 @@ public class Lienzo extends JPanel {
 
     public void setMostrarNodos(boolean mostrar) {
         mostrarNodos = mostrar;
+        repaint();
+    }
+    public void setMostrarNodosCalle(boolean mostrarNodosCalle) {
+        this.mostrarNodosCalle = mostrarNodosCalle;
         repaint();
     }
 }
