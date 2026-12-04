@@ -79,8 +79,6 @@ public class GrafoVista extends JFrame {
                 // Cargar imagen PNG
                
                 URL urlLogo = GrafoVista.class.getResource("/main/resources/images.png");
-                
-                
 
                 JLabel etiquetaImagen = new JLabel();
                 if (urlLogo != null) {
