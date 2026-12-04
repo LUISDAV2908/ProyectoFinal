@@ -201,35 +201,6 @@ public class GrafoVista extends JFrame {
                 panelVisualizacion.add(chkMostrarNodos);
                 panelVisualizacion.add(chkMostrarNodosCalle);
 
-                // =====================================
-                // PANEL DE LEYENDA
-                // =====================================
-
-                JPanel panelLeyenda = crearPanel("Leyenda");
-
-                panelLeyenda.add(
-                                crearElementoLeyenda(
-                                                "●",
-                                                "Origen del envío",
-                                                new Color(0, 190, 35)));
-
-                panelLeyenda.add(
-                                crearElementoLeyenda(
-                                                "○",
-                                                "Nodo (vértice)",
-                                                VERDE_OSCURO));
-
-                panelLeyenda.add(
-                                crearElementoLeyenda(
-                                                "━",
-                                                "Camino (arista)",
-                                                VERDE));
-
-                panelLeyenda.add(
-                                crearElementoLeyenda(
-                                                "●",
-                                                "Destino del envío",
-                                                Color.RED));
 
                 // =====================================
                 // PANEL LATERAL
@@ -245,7 +216,6 @@ public class GrafoVista extends JFrame {
 
                 lateral.add(panelVisualizacion);
                 lateral.add(Box.createVerticalStrut(15));
-                lateral.add(panelLeyenda);
 
                 // =====================================
                 // LIENZO PRINCIPAL
