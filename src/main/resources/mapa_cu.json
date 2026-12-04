@@ -74,6 +74,11 @@
     { "nombre": "c2", "x": 1261.8, "y": 930.7, "esCalle": true },
     { "nombre": "a", "x": 968.7, "y": 629.8, "esCalle": true },
     { "nombre": "p", "x": 471.1, "y": 653.8, "esCalle": true },
+    { "nombre": "int/est/auton", "x": 1116.5, "y": 526.6, "esCalle": true },
+    { "nombre": "minerva7deporte", "x": 833.9, "y": 1128.8, "esCalle": true },
+    { "nombre": "biblioteca/deporte", "x": 728.9, "y": 1112.6, "esCalle": true },
+    { "nombre": "siu/biblioteca", "x": 772.9, "y": 1251.6, "esCalle": true },
+    { "nombre": "minerva/siu", "x": 862.1, "y": 1219.2, "esCalle": true },
     { "nombre": "b", "x": 729.6, "y": 678.4, "esCalle": true }
   ],
   "aristas": [
@@ -125,6 +130,7 @@
     { "origen": "autonomia/ciencias", "destino": "autonomia/educacion" },
     { "origen": "autonomia/educacion", "destino": "autonomia/enseñanza" },
     { "origen": "autonomia/enseñanza", "destino": "int/pol/der" },
+    { "origen": "int/pol/der", "destino": "autonomia/enseñanza" },
     { "origen": "puerta6S", "destino": "retorno1" },
     { "origen": "puerta15", "destino": "int/economia" },
     { "origen": "puerta15", "destino": "int/culfis" },
