@@ -31,15 +31,18 @@ public class GrafoJSONManager {
                 if(!vDto.esCalle){
                     String archivo;
                     if (vDto.icono != null && !vDto.icono.isEmpty()) {
-                        archivo = vDto.icono;
-                    } else if (vDto.nombre.equalsIgnoreCase("Italian Coffee")) {
-                        archivo = "italian.png"; // o "/images.png" si usas el logo de la cafetería
+                        archivo = vDto.icono.startsWith("/") ? vDto.icono: "/icons" + vDto.icono;
+                    } else if (vDto.nombre.trim().equalsIgnoreCase("Italian Coffee")) {
+                        archivo = "/images.png"; 
                     } else {
-                        archivo = numIcono + ".png";
-                        numIcono++; // Solo avanza del 1 al 14 para las facultades
+                        archivo = "/icons/" + numIcono + ".png";
+                        numIcono++; // Solo avanza del 1 al 15 para los destinos
                     }
                     try {
-                        java.net.URL urlIcono = GrafoJSONManager.class.getResource("/main/resources/icons/" + archivo);
+                        java.net.URL urlIcono = GrafoJSONManager.class.getResource(archivo);
+                        if (urlIcono == null) {
+                            urlIcono = GrafoJSONManager.class.getResource("/main/resources/" + archivo);
+                        }
                         if (urlIcono != null) {
                             c.setIcono(javax.imageio.ImageIO.read(urlIcono));
                         }
