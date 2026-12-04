@@ -20,21 +20,24 @@ import javax.swing.SwingUtilities;
         public ThreadColores(Lienzo lienzo, ArrayList<Vertice> lista, Color color) {
             this(lienzo, lista, color, null);
         }
-        @Override
-        public void run() {
-        for (int i = 0; i < lista.size(); i++) {//pinta los nodos de la lista en un color determinado
-            lista.get(i).setColor(color);
-            lienzo.repaint();
-
-            if (i < lista.size() - 1) { 
-                try {//Pinta los nodos destino en 4 segundos
-                    sleep(4000);
-                } catch (InterruptedException ex) {
-                    return;
-                }
-            }
+      @Override
+        public void run(){
+        // Recorre los vértices de la ruta en orden
+            for(Vertice v : lista){
+            v.setColor(color);// Cambia el color del vértice actual
+            lienzo.repaint(); // Vuelve a dibujar el lienzo para mostrar el cambio
+         try {
+            sleep(1000);
+        }catch (InterruptedException ex){
+            // Si se interrumpe el recorrido, sale sin finalizar el pedido
+            return;
         }
-
+      }
+            // Al terminar todo el recorrido, ejecuta la acción final una sola vez
+            if (terminar != null) {
+        SwingUtilities.invokeLater(terminar);  // La ejecuta en el hilo de la interfaz gráfica de Swing
+    }
+}
         if (terminar != null) {//
             SwingUtilities.invokeLater(terminar);
         }
