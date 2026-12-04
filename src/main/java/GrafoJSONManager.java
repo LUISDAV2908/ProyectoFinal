@@ -8,12 +8,10 @@ import java.io.*;
 public class GrafoJSONManager {
     private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    // Carga por defecto en modo "bici" 
     public static void cargar(Grafo grafo, String rutaArchivo) throws IOException {
-        cargar(grafo, rutaArchivo, "bici");
+        cargar(grafo, rutaArchivo, "auto"); // Por defecto
     }
 
-    // modoTransporte: "auto", "bici" o "pie"
     public static void cargar(Grafo grafo, String rutaArchivo, String modoTransporte) throws IOException {
         try (Reader reader = new FileReader(rutaArchivo)) {
             GrafoDTO dto = gson.fromJson(reader, GrafoDTO.class);

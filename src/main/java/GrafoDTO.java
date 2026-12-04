@@ -3,7 +3,7 @@ package main.java;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GrafoDTO {
+public class GrafoDTO { //Data Transfer Object
     public boolean dirigido;
     public List<VerticeDTO> vertices = new ArrayList<>();
     public List<AristaDTO> aristas = new ArrayList<>();
@@ -30,9 +30,7 @@ public class GrafoDTO {
     public static class AristaDTO {
         public String origen;
         public String destino;
-        public int autoMin;
         public int biciMin;
-        public int pieMin;
         public Integer peso;
 
         public AristaDTO() {}
