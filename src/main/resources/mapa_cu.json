@@ -16,6 +16,7 @@
     { "nombre": "Arquitectura", "x": 470.6, "y": 574.1 },
     { "nombre": "Ciencias Electronica", "x": 699.6, "y": 467.1 },
     { "nombre": "Contaduria", "x": 455.5, "y": 771.5 },
+    { "nombre": "Biblioteca", "x": 680.6, "y": 1151.3 },
 
     { "nombre": "univer/ciencias", "x": 500.3, "y": 394.8, "esCalle": true },
     { "nombre": "autonomia/ciencias", "x": 560.2, "y": 262.6, "esCalle": true },
@@ -113,6 +114,10 @@
     { "origen": "est/arquitectura", "destino": "Arquitectura" },
     { "origen": "Contaduria", "destino": "arenaBuap" },
     { "origen": "arenaBuap", "destino": "Contaduria" },
+    { "origen": "Biblioteca", "destino": "siu/biblioteca" },
+    { "origen": "siu/biblioteca", "destino": "Biblioteca" },
+    { "origen": "biblioteca/deporte", "destino": "Biblioteca" },
+    { "origen": "Biblioteca", "destino": "biblioteca/deporte" },
     {"origen": "puerta6", "destino": "esq14"},
 
     { "origen": "14sur", "destino": "puerta12" },
@@ -123,6 +128,8 @@
     { "origen": "autonomia/educacion", "destino": "Administracion" },
     { "origen": "arenaBuap", "destino": "esq1" },
     { "origen": "esq_sur2", "destino": "arenaBuap" },
+    { "origen": "autonomia/enseñanza", "destino": "int/est/auton" },
+    { "origen": "int/est/auton", "destino": "Economia" },
 
     { "origen": "puerta12", "destino": "puerta15" },
     { "origen": "int/quimica", "destino": "autonomia/ciencias" },
@@ -166,7 +173,8 @@
     { "origen": "esq_sur1", "destino": "puerta2" },
     { "origen": "estadio/deporte", "destino": "esq_sur1" },
     { "origen": "esq_sur1", "destino": "estadio/deporte" },
-   { "origen": "estadio/deporte", "destino": "deporte/conocimiento" },
+   { "origen": "estadio/deporte", "destino": "minerva7deporte" },
+   { "origen": "minerva7deporte", "destino": "estadio/deporte" },
     { "origen": "deporte/conocimiento", "destino": "esq_sur2" },
     { "origen": "giro", "destino": "b" },
     { "origen": "esq9", "destino": "estadiocentral" },
@@ -198,7 +206,17 @@
     { "origen": "esq1", "destino": "p" },
     { "origen": "p", "destino": "central/esq1" },
     { "origen": "escol/central", "destino": "central/escolar" },
+    { "origen": "minerva7deporte", "destino": "biblioteca/deporte" },
+    { "origen": "biblioteca/deporte", "destino": "minerva7deporte" },
     { "origen": "central/escolar", "destino": "estadio" },
+    { "origen": "biblioteca/deporte", "destino": "deporte/conocimiento" },
+    { "origen": "deporte/conocimiento", "destino": "biblioteca/deporte" },
+    { "origen": "minerva7deporte", "destino": "minerva/siu" },
+    { "origen": "minerva/siu", "destino": "minerva7deporte" },
+    { "origen": "minerva/siu", "destino": "siu/biblioteca" },
+    { "origen": "siu/biblioteca", "destino": "minerva/siu" },
+    { "origen": "siu/biblioteca", "destino": "biblioteca/deporte" },
+    { "origen": "biblioteca/deporte", "destino": "siu/biblioteca" },
     { "origen": "univ/escolar", "destino": "escol/central" }
   ]
 }

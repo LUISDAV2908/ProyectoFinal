@@ -11,7 +11,7 @@ public class Vertice {
     private Point2D origen;
     private Ellipse2D circulo;
     private Color color;
-    private final static int diametro = 14;
+    private final static int diametro = 7;
     private final static int tamanoIcono = 30;
     private BufferedImage icono;
     private boolean visitado = false;
@@ -113,7 +113,7 @@ public class Vertice {
                 na.Dibujar(g2, getDirigido);
             }
         }
-        if (!mostrarNodos ) {
+        if (!mostrarNodos) {
             return;
         }
 
