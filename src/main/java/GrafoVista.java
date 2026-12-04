@@ -197,6 +197,7 @@ public class GrafoVista extends JFrame {
 
                 panelVisualizacion.add(chkMostrarCaminos);
                 panelVisualizacion.add(chkMostrarNodos);
+                panelVisualizacion.add(chkMostrarNodosCalle);
 
                 // =====================================
                 // PANEL DE LEYENDA
