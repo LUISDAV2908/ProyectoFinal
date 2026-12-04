@@ -534,19 +534,13 @@ public class GrafoVista extends JFrame {
                 // Resaltar las aristas del tramo encontrado (ida y vuelta si no es dirigido)
                 for (NodoAdyac na : mejorTramo) {
                     na.setColor(Color.GREEN);
-                    // Si es no dirigido, pintar también la arista inversa para que siempre se vea
-                    for (NodoAdyac inversa : na.getAdyacente().getNodosAdyacentes()) {
-                        if (inversa.getAdyacente() == na.getOrigen()) {
-                            inversa.setColor(Color.GREEN);
-                            
-                        }
                     }
-                    verticesDestinos.add(na.getAdyacente());
-                }
+                
 
                 Vertice vDest = grafo.buscarNombre(mejorDestino);
                 if (vDest != null) {
                     vDest.setColor(Color.RED); // Destino en rojo
+                    verticesDestinos.add(vDest);
                 }
 
                 distanciaTotal += menorCosto;
